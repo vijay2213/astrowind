@@ -1,0 +1,486 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+
+import Header from '~/components/widgets/Header.astro';
+import Hero2 from '~/components/widgets/Hero2.astro';
+import Content from '~/components/widgets/Content.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import Features3 from '~/components/widgets/Features3.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import Steps2 from '~/components/widgets/Steps2.astro';
+import Testimonials from '~/components/widgets/Testimonials.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import BlogLatestPosts from '~/components/widgets/BlogLatestPosts.astro';
+
+import Button from '~/components/ui/Button.astro';
+import Image from '~/components/common/Image.astro';
+
+const appStoreImg = '~/assets/images/app-store.png';
+const appStoreDownloadLink = 'https://github.com/onwidget/astrowind';
+
+const googlePlayImg = '~/assets/images/google-play.png';
+const googlePlayDownloadLink = 'https://github.com/onwidget/astrowind';
+
+const metadata = {
+  title: 'Personal Mobile App',
+};
+---
+
+<Layout metadata={metadata}>
+  <Fragment slot="announcement"></Fragment>
+  <Fragment slot="header">
+    <Header
+      position="left"
+      links={[
+        { text: 'About', href: '#about' },
+        { text: 'Features', href: '#features' },
+        { text: 'Experience', href: '#experience' },
+        { text: 'Portfolio', href: '#portfolio' },
+        { text: 'Testimonials', href: '#testimonials' },
+      ]}
+      actions={[
+        {
+          text: 'Download',
+          href: '#download',
+        },
+      ]}
+      isSticky
+      showToggleTheme
+    />
+  </Fragment>
+
+  <!-- Hero2 Widget ******************* -->
+
+  <Hero2
+    tagline="My Personal App"
+    image={{
+      src: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80',
+      alt: 'Personal App Hero Image',
+    }}
+  >
+    <Fragment slot="title">
+      Everything about <span class="text-accent dark:text-white highlight">me</span>,<br /> right in your pocket
+    </Fragment>
+
+    <Fragment slot="subtitle">
+      <span class="hidden sm:inline">
+        Discover my portfolio, skills, and journey — all in one beautifully crafted mobile experience.
+      </span>
+      Download the app and connect with me anytime, anywhere.
+    </Fragment>
+
+    <div slot="actions" class="flex max-w-sm gap-4">
+      <Button variant="link" href={appStoreDownloadLink}>
+        <Image src={appStoreImg} alt="App Store Image" width={200} />
+      </Button>
+
+      <Button variant="link" href={googlePlayDownloadLink}>
+        <Image src={googlePlayImg} alt="Google Play Image" width={200} />
+      </Button>
+    </div>
+  </Hero2>
+
+  <!-- About Me Content Widget **************** -->
+
+  <Content
+    id="about"
+    items={[
+      {
+        icon: 'tabler:brand-github',
+        callToAction: {
+          target: '_blank',
+          text: 'GitHub',
+          href: '#',
+        },
+      },
+      {
+        icon: 'tabler:brand-linkedin',
+        callToAction: {
+          target: '_blank',
+          text: 'LinkedIn',
+          href: '#',
+        },
+      },
+      {
+        icon: 'tabler:brand-x',
+        callToAction: {
+          target: '_blank',
+          text: 'X (Twitter)',
+          href: '#',
+        },
+      },
+    ]}
+    columns={3}
+    image={{
+      src: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80',
+      alt: 'Profile Photo',
+      loading: 'eager',
+    }}
+  >
+    <Fragment slot="content">
+      <h2 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">About me</h2>
+      <p>
+        Hi, I'm a passionate developer and creative thinker who loves building things that live on the internet. I built
+        this app so you can explore my work, skills, and story — all from the convenience of your phone.
+      </p>
+      <br />
+      <p>
+        Whether you're a potential collaborator, recruiter, or just curious about what I do, this app puts everything
+        you need at your fingertips.
+      </p>
+      <br />
+      <p>Find me on these platforms:</p>
+    </Fragment>
+
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Content>
+
+  <!-- App Features Widget ************** -->
+
+  <Features3
+    id="features"
+    title="What's inside the app?"
+    subtitle="A personal app that goes beyond a static resume. Explore interactive sections designed to showcase who I am and what I can do."
+    tagline="App Features"
+    columns={3}
+    defaultIcon="tabler:point-filled"
+    items={[
+      {
+        title: 'Interactive Portfolio',
+        description: 'Browse my projects with rich visuals, case studies, and live demos — all optimized for mobile.',
+        icon: 'tabler:briefcase',
+      },
+      {
+        title: 'Skills & Expertise',
+        description: 'See my technical skills, tools I use, and areas of expertise in an easy-to-digest format.',
+        icon: 'tabler:code',
+      },
+      {
+        title: 'Experience Timeline',
+        description: 'Walk through my professional journey with an interactive timeline of roles and achievements.',
+        icon: 'tabler:timeline',
+      },
+      {
+        title: 'Blog & Insights',
+        description: 'Read my latest thoughts on technology, design, and industry trends directly in the app.',
+        icon: 'tabler:pencil',
+      },
+      {
+        title: 'Contact & Connect',
+        description: 'Reach out directly through the app via email, social links, or the built-in contact form.',
+        icon: 'tabler:mail',
+      },
+      {
+        title: 'Dark Mode',
+        description: 'Enjoy a seamless experience with automatic dark mode support that matches your device settings.',
+        icon: 'tabler:moon',
+      },
+    ]}
+  />
+
+  <!-- How It Works Widget ************** -->
+
+  <Steps2
+    title="How it works"
+    subtitle="Getting started with my personal app is simple. Download, explore, and connect — all in a few taps."
+    callToAction={{
+      text: 'Download Now',
+      href: '#download',
+    }}
+    items={[
+      {
+        title: 'Download the app',
+        description: 'Get the app from the App Store or Google Play. It is free and lightweight.',
+        icon: 'tabler:download',
+      },
+      {
+        title: 'Explore my profile',
+        description: 'Browse through my portfolio, skills, experience, and blog posts at your own pace.',
+        icon: 'tabler:user-search',
+      },
+      {
+        title: 'Get in touch',
+        description: 'Found something interesting? Use the built-in contact form or connect via social links.',
+        icon: 'tabler:message-circle',
+      },
+    ]}
+  />
+
+  <!-- Experience Content Widget **************** -->
+
+  <Steps
+    id="experience"
+    title="My journey"
+    items={[
+      {
+        title:
+          'Senior Developer <br /> <span class="font-normal">Tech Company, San Francisco, CA</span> <br /> <span class="text-sm font-normal">2022 - Present</span>',
+        description:
+          'Leading frontend architecture and building scalable web applications. <br /> Mentoring junior developers and establishing best practices. <br /> Driving adoption of modern tooling and development workflows.',
+        icon: 'tabler:briefcase',
+      },
+      {
+        title:
+          'Full Stack Developer <br /> <span class="font-normal">Digital Agency, Austin, TX</span> <br /> <span class="text-sm font-normal">2019 - 2022</span>',
+        description:
+          'Built end-to-end solutions for clients across multiple industries. <br /> Developed REST APIs, database architectures, and responsive frontends. <br /> Collaborated with design teams to deliver pixel-perfect implementations.',
+        icon: 'tabler:briefcase',
+      },
+      {
+        title:
+          'Junior Developer <br /> <span class="font-normal">Startup Inc., Remote</span> <br /> <span class="text-sm font-normal">2017 - 2019</span>',
+        description:
+          'Contributed to the development of a SaaS platform from early stage. <br /> Learned agile methodologies and rapid iteration practices. <br /> Gained experience shipping production code at startup pace.',
+        icon: 'tabler:briefcase',
+      },
+    ]}
+    classes={{ container: 'max-w-3xl' }}
+  />
+
+  <!-- Education Steps Widget ****************** -->
+
+  <Steps
+    title="Education"
+    items={[
+      {
+        title: `B.S. in Computer Science <br /> <span class="font-normal">University of Technology</span> <br /> <span class="text-sm font-normal">2013 - 2017</span>`,
+        icon: 'tabler:school',
+      },
+      {
+        title: `Online Certifications <br /> <span class="font-normal">AWS, Google Cloud, Meta Frontend Developer</span> <br /> <span class="text-sm font-normal">2019 - Present</span>`,
+        icon: 'tabler:certificate',
+      },
+    ]}
+    classes={{ container: 'max-w-3xl' }}
+  />
+
+  <!-- Portfolio Content Widget **************** -->
+
+  <Content
+    id="portfolio"
+    title="Featured projects"
+    subtitle="A selection of projects available in detail within the app. Tap any project to see the full case study."
+    isReversed
+    items={[
+      {
+        title: 'Description:',
+        description:
+          'A real-time task management platform built with React and Node.js, featuring drag-and-drop boards, team collaboration, and automated workflow triggers.',
+      },
+      {
+        title: 'Tech Stack:',
+        description: 'React, TypeScript, Node.js, PostgreSQL, WebSockets, Tailwind CSS',
+      },
+    ]}
+    image={{
+      src: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1415&q=80',
+      alt: 'Project Dashboard Image',
+    }}
+    callToAction={{
+      target: '_blank',
+      text: 'View in app',
+      icon: 'tabler:chevron-right',
+      href: '#',
+    }}
+  >
+    <Fragment slot="content">
+      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">
+        Project 1: <br /><span class="text-2xl">TaskFlow — Project Management Platform</span>
+      </h3>
+    </Fragment>
+
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Content>
+
+  <Content
+    isReversed
+    isAfterContent={true}
+    items={[
+      {
+        title: 'Description:',
+        description:
+          'An AI-powered fitness companion that creates personalized workout and nutrition plans based on user goals, fitness level, and available equipment.',
+      },
+      {
+        title: 'Tech Stack:',
+        description: 'React Native, Python, FastAPI, TensorFlow Lite, Firebase',
+      },
+    ]}
+    image={{
+      src: 'https://images.unsplash.com/photo-1526498460520-4c246339dccb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80',
+      alt: 'Mobile App Image',
+    }}
+    callToAction={{
+      target: '_blank',
+      text: 'View in app',
+      icon: 'tabler:chevron-right',
+      href: '#',
+    }}
+  >
+    <Fragment slot="content">
+      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">
+        Project 2: <br /><span class="text-2xl">FitMind — AI Fitness Companion</span>
+      </h3>
+    </Fragment>
+
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Content>
+
+  <Content
+    isReversed
+    isAfterContent={true}
+    items={[
+      {
+        title: 'Description:',
+        description:
+          'A community-driven platform for sharing and discovering local events, built with accessibility and inclusivity as core design principles.',
+      },
+      {
+        title: 'Tech Stack:',
+        description: 'Astro, Svelte, Supabase, MapBox GL, Cloudflare Workers',
+      },
+    ]}
+    image={{
+      src: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80',
+      alt: 'Analytics Dashboard Image',
+    }}
+    callToAction={{
+      target: '_blank',
+      text: 'View in app',
+      icon: 'tabler:chevron-right',
+      href: '#',
+    }}
+  >
+    <Fragment slot="content">
+      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">
+        Project 3: <br /><span class="text-2xl">EventHub — Local Event Discovery</span>
+      </h3>
+    </Fragment>
+
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Content>
+
+  <!-- Stats Widget ****************** -->
+
+  <Stats
+    title="By the numbers"
+    stats={[
+      { amount: '50+', icon: 'tabler:code' },
+      { amount: '7+', icon: 'tabler:clock' },
+      { amount: '10K+', icon: 'tabler:download' },
+      { amount: '4.9', icon: 'tabler:star' },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Stats>
+
+  <!-- Testimonials Widget *********** -->
+
+  <Testimonials
+    id="testimonials"
+    title="What people say"
+    testimonials={[
+      {
+        testimonial: `Working with him was an absolute pleasure. He delivered a polished product on time and his attention to detail is remarkable. The app he built for us exceeded our expectations.`,
+        name: 'Alex Rivera',
+        job: 'Product Manager',
+        image: {
+          src: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80',
+          alt: 'Alex Rivera Image',
+        },
+      },
+      {
+        testimonial: `His technical skills are top-notch, but what sets him apart is his ability to communicate complex ideas clearly. He made our collaboration seamless and the end result speaks for itself.`,
+        name: 'Sarah Chen',
+        job: 'Engineering Lead',
+        image: {
+          src: 'https://images.unsplash.com/photo-1554151228-14d9def656e4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=772&q=80',
+          alt: 'Sarah Chen Image',
+        },
+      },
+      {
+        testimonial: `I downloaded his personal app out of curiosity and was genuinely impressed. The design is clean, the navigation is intuitive, and it gives you a real sense of who he is as a professional.`,
+        name: 'Jordan Patel',
+        job: 'UX Designer',
+        image: {
+          src: 'https://images.unsplash.com/photo-1599566150163-29194dcaad36?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80',
+          alt: 'Jordan Patel Image',
+        },
+      },
+    ]}
+  />
+
+  <!-- FAQs Widget ******************* -->
+
+  <FAQs
+    title="Frequently asked questions"
+    items={[
+      {
+        title: 'What is this app?',
+        description:
+          'It is my personal portfolio app — a mobile-first experience where you can explore my projects, skills, experience, and blog posts all in one place.',
+      },
+      {
+        title: 'Is the app free?',
+        description:
+          'Yes, the app is completely free to download and use. No subscriptions, no in-app purchases.',
+      },
+      {
+        title: 'Which platforms is it available on?',
+        description:
+          'The app is available on both iOS (App Store) and Android (Google Play). It works on phones and tablets.',
+      },
+      {
+        title: 'Can I contact you through the app?',
+        description:
+          'Absolutely. The app has a built-in contact form, along with direct links to my email and social media profiles.',
+      },
+      {
+        title: 'How often is the app updated?',
+        description:
+          'I regularly update the app with new projects, blog posts, and features. Updates are pushed automatically through the app stores.',
+      },
+    ]}
+  />
+
+  <!-- Blog Widget **************** -->
+
+  <BlogLatestPosts
+    id="blog"
+    title="Latest from my blog"
+    information="Read my latest articles on development, design, and technology. All posts are also available in the app with offline reading support."
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </BlogLatestPosts>
+
+  <!-- CallToAction Widget *********** -->
+
+  <CallToAction
+    id="download"
+    title="Get my app today"
+    subtitle="Explore my portfolio, skills, and story — all from the convenience of your phone. Free on iOS and Android."
+  >
+    <div slot="actions" class="flex max-w-sm gap-4">
+      <Button variant="link" href={appStoreDownloadLink}>
+        <Image src={appStoreImg} alt="App Store Image" width={200} />
+      </Button>
+
+      <Button variant="link" href={googlePlayDownloadLink}>
+        <Image src={googlePlayImg} alt="Google Play Image" width={200} />
+      </Button>
+    </div>
+  </CallToAction>
+</Layout>

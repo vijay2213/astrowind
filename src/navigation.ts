@@ -21,6 +21,10 @@ export const headerData = {
           text: 'Personal',
           href: getPermalink('/homes/personal'),
         },
+        {
+          text: 'Personal Mobile App',
+          href: getPermalink('/homes/personal-mobile-app'),
+        },
       ],
     },
     {
